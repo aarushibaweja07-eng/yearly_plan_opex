@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>2026 Operational Excellence Roadmap</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    :root {
+      --bg-main:        #f9fcff;
+      --bg-card:        #ffffff;
+      --border-soft:    #e0f2fe;
+      --text-primary:   #0f172a;
+      --text-secondary: #334155;
+      --teal-main:      #0d9488;
+      --teal-light:     #5eead4;
+      --teal-dark:      #0f766e;
+      --teal-bg:        rgba(13, 148, 136, 0.08);
+      --amber:          #f59e0b;
+      --green-done:     #10b981;
+      --grey-muted:     #64748b;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: linear-gradient(
+          rgba(255, 255, 255, 0.68),
+          rgba(255, 255, 255, 0.74)
+        ),
+        url('bg.jpg') center center / cover no-repeat fixed;
+      color: var(--text-primary);
+      min-height: 100vh;
+      padding: 30px 15px;
+      line-height: 1.6;
+      position: relative;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    /* Logos */
+    .logo-top-left {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      width: 140px;
+      height: auto;
+      z-index: 10;
+    }
+
+    .logo-bottom-right {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 120px;
+      height: auto;
+      opacity: 0.85;
+      z-index: 5;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 50px;
+      padding-top: 100px;
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: var(--teal-main);
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 1.3rem;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .date {
+      font-size: 1.05rem;
+      color: var(--amber);
+      font-weight: 600;
+    }
+
+    .section {
+      margin: 50px 0;
+    }
+
+    .section h2 {
+      font-size: 2rem;
+      color: var(--teal-main);
+      margin-bottom: 24px;
+      position: relative;
+      display: inline-block;
+    }
+
+    .section h2:after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 80px;
+      height: 4px;
+      background: var(--teal-main);
+      border-radius: 2px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-bottom: 50px;
+    }
+
+    .stat-card,
+    .quarter-content,
+    .initiative-card {
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(224, 242, 254, 0.8);
+      border-radius: 14px;
+      box-shadow: 0 6px 20px rgba(13,148,136,0.08);
+    }
+
+    .stat-card {
+      padding: 24px 18px;
+      text-align: center;
+      transition: all 0.25s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 32px rgba(13,148,136,0.15);
+    }
+
+    .stat-number {
+      font-size: 3rem;
+      font-weight: 800;
+      color: var(--teal-main);
+      margin-bottom: 8px;
+    }
+
+    .stat-label {
+      font-size: 1rem;
+      color: var(--text-secondary);
+    }
+
+    .timeline {
+      padding: 30px 0;
+    }
+
+    .quarter {
+      display: flex;
+      align-items: center;
+      margin: 50px 0;
+    }
+
+    .quarter:nth-child(odd) {
+      flex-direction: row-reverse;
+    }
+
+    .quarter-label {
+      flex: 0 0 140px;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: white;
+      text-align: center;
+      background: linear-gradient(135deg, #0d9488 0%, #2dd4bf 50%, #0d9488 100%);
+      padding: 14px 20px;
+      border-radius: 999px;
+      border: 2px solid #0f766e;
+      box-shadow: 0 6px 18px rgba(13, 148, 136, 0.4);
+      transition: all 0.3s ease;
+    }
+
+    .quarter-label:hover {
+      transform: scale(1.08);
+      box-shadow: 0 12px 32px rgba(13, 148, 136, 0.55);
+    }
+
+    .quarter-content {
+      flex: 1;
+      padding: 24px;
+      margin: 0 40px;
+    }
+
+    .milestone {
+      margin: 12px 0;
+      padding-left: 36px;
+      position: relative;
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+    }
+
+    .milestone::before {
+      content: '\f058';
+      font-family: "Font Awesome 6 Free";
+      font-weight: 900;
+      position: absolute;
+      left: 6px;
+      color: var(--teal-main);
+      font-size: 1.3rem;
+    }
+
+    .milestone.pilot::before {
+      content: '\f005';
+      color: var(--amber);
+    }
+
+    .milestone.done::before {
+      content: '\f00c';
+      color: var(--green-done);
+    }
+
+    .initiatives-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+    }
+
+    .initiative-card {
+      padding: 24px;
+      transition: all 0.25s ease;
+    }
+
+    .initiative-card:hover {
+      border-color: var(--teal-main);
+      box-shadow: 0 10px 24px rgba(13,148,136,0.14);
+      transform: translateY(-4px);
+    }
+
+    .initiative-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--teal-dark);
+      margin-bottom: 12px;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 80px;
+      color: var(--grey-muted);
+      font-size: 0.95rem;
+      padding: 30px 0;
+      border-top: 1px solid var(--border-soft);
+      padding-bottom: 100px;
+    }
+
+    @media (max-width: 768px) {
+      h1 { font-size: 2.2rem; }
+      .quarter { flex-direction: column; margin: 40px 0; }
+      .quarter-label { margin-bottom: 20px; }
+      .quarter-content { margin: 0; }
+      .stats-grid, .initiatives-grid { grid-template-columns: 1fr; }
+      .logo-top-left { width: 100px; left: 15px; top: 15px; }
+      .logo-bottom-right { width: 90px; bottom: 15px; right: 15px; }
+    }
+  </style>
+</head>
+<body>
+
+  <img src="oel.png" alt="OEL Logo" class="logo-top-left">
+
+  <img src="opex.png" alt="OPEX Logo" class="logo-bottom-right">
+
+<div class="container">
+
+  <header>
+    <h1>2026 Operational Excellence Roadmap</h1>
+    <div class="subtitle">Team Yearly Plan • February – December 2026</div>
+    <div class="date">Updated: February 2026</div>
+  </header>
+
+  <section class="section">
+    <h2>Quick Overview</h2>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-number">7</div>
+        <div class="stat-label">Core Categories</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">4</div>
+        <div class="stat-label">Q1 Pilots & Deliverables</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">5+</div>
+        <div class="stat-label">Dept Automations</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">Mar–Apr</div>
+        <div class="stat-label">Peak Phase</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Milestones Timeline</h2>
+    <div class="timeline">
+
+      <div class="quarter">
+        <div class="quarter-label">Feb</div>
+        <div class="quarter-content">
+          <div class="milestone done">Feed Sync – SMT completed</div>
+          <div class="milestone pilot">6S Pilot finish</div>
+          <div class="milestone pilot">WAVE Pilot (21st)</div>
+        </div>
+      </div>
+
+      <div class="quarter">
+        <div class="quarter-label">Mar–Apr</div>
+        <div class="quarter-content">
+          <div class="milestone">KPI Phase-1 (~2 mo)</div>
+          <div class="milestone">6S Main Rollout</div>
+          <div class="milestone">WAVE Stabilization (~1.5 mo)</div>
+          <div class="milestone">High parallel load</div>
+        </div>
+      </div>
+
+      <div class="quarter">
+        <div class="quarter-label">May–Jun</div>
+        <div class="quarter-content">
+          <div class="milestone">NLP Bot (~2 mo)</div>
+          <div class="milestone">Training Portal rollout</div>
+          <div class="milestone">Pick-to-Light (~1 mo)</div>
+        </div>
+      </div>
+
+      <div class="quarter">
+        <div class="quarter-label">Jul–Dec</div>
+        <div class="quarter-content">
+          <div class="milestone">Smart FA (1–2 mo)</div>
+          <div class="milestone">IoT FATP scaling</div>
+          <div class="milestone">Multi-dept rollout</div>
+          <div class="milestone">New projects</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>7 Core Pillars</h2>
+    <div class="initiatives-grid">
+      <div class="initiative-card">
+        <div class="initiative-title">1. KPI Portal / Dashboard</div>
+        <p>Real-time KPI + Phase-1 Mar–Apr</p>
+      </div>
+      <div class="initiative-card">
+        <div class="initiative-title">2. 6S Digitalization</div>
+        <p>Pilot Feb → Rollout Mar+</p>
+      </div>
+      <div class="initiative-card">
+        <div class="initiative-title">3. Training Portal</div>
+        <p>Centralized training – Q2 rollout</p>
+      </div>
+      <div class="initiative-card">
+        <div class="initiative-title">4. WAVE (Manpower)</div>
+        <p>Pilot 21 Feb</p>
+      </div>
+      <div class="initiative-card">
+        <div class="initiative-title">5. Dept Automation</div>
+        <p>Feed Sync ✓ | NLP | Pick-to-Light | Multi-dept</p>
+      </div>
+      <div class="initiative-card">
+        <div class="initiative-title">6. IoT in FATP</div>
+        <p>Pick-to-Light MES errors + scaling</p>
+      </div>
+      <div class="initiative-card">
+        <div class="initiative-title">7. Smart Failure Analysis</div>
+        <p>Real-time RCCA – summer start</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Raising the Standard of EMS Performance</p>
+    <p style="margin-top:12px; color:var(--grey-muted);">
+      Delivering Excellence
+    </p>
+  </footer>
+
+</div>
+
+</body>
+</html>

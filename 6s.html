@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIX-DASH</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            background: #F5F7FA;
+        }
+        /* Color Palette - Official Brand Colors */
+        :root {
+            --blue: #3A4BA0;      /* Athens Blue */
+            --teal: #3FB19C;      /* Teal Green */
+            --red: #E94E2F;       /* Shanghai Red */
+            --karbon: #2B2B2B;    /* Karbon */
+            --black: #000000;     /* Black */
+            --white: #FFFFFF;     /* White */
+        }
+        .presentation {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+        .slide {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+        }
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        /* Intro Slide - Karbon/Grey/Teal theme */
+        .slide-intro {
+            background: linear-gradient(135deg, #2B2B2B 0%, #3a3a3a 40%, #3FB19C 100%);
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .slide-intro::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: 
+                repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(255, 255, 255, 0.02) 2px, rgba(255, 255, 255, 0.02) 4px),
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255, 255, 255, 0.02) 2px, rgba(255, 255, 255, 0.02) 4px);
+            animation: gridMove 20s linear infinite;
+        }
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+        .intro-banner {
+            background: linear-gradient(90deg, transparent 0%, var(--teal) 20%, var(--teal) 80%, transparent 100%);
+            padding: 20px 80px;
+            margin-bottom: 60px;
+            position: relative;
+            z-index: 1;
+            clip-path: polygon(5% 0%, 100% 0%, 95% 100%, 0% 100%);
+        }
+        .intro-banner h2 {
+            color: white;
+            font-size: 28px;
+            font-weight: 400;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+        }
+        .intro-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 96px;
+            font-weight: 900;
+            color: white;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+            letter-spacing: 8px;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+        .intro-subtitle {
+            font-size: 24px;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 300;
+            position: relative;
+            z-index: 1;
+            letter-spacing: 3px;
+            margin-bottom: 80px;
+        }
+        /* Metric Grid for Intro */
+        .intro-metrics {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            margin-top: 50px;
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+        }
+        .intro-metric-box {
+            background: rgba(63, 177, 156, 0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 35px 25px;
+            text-align: center;
+            border: 2px solid rgba(63, 177, 156, 0.4);
+            transition: all 0.3s ease;
+        }
+        .intro-metric-box:hover {
+            transform: scale(1.05);
+            background: rgba(63, 177, 156, 0.3);
+            border-color: var(--teal);
+            box-shadow: 0 0 30px rgba(63, 177, 156, 0.5);
+        }
+        .intro-metric-value {
+            font-size: 56px;
+            font-weight: 800;
+            display: block;
+            margin-bottom: 10px;
+            line-height: 1;
+            color: white;
+        }
+        .intro-metric-label {
+            font-size: 16px;
+            font-weight: 500;
+            opacity: 0.95;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: white;
+        }
+        /* Standard Slide Header */
+        .slide-header {
+            background: linear-gradient(135deg, #2B2B2B 0%, #3a3a3a 100%);
+            padding: 35px 70px;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 3px solid var(--teal);
+            position: relative;
+        }
+        .slide-header::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 30%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--teal), transparent);
+        }
+        .slide-header h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 44px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: white;
+        }
+        .slide-number {
+            font-size: 72px;
+            font-weight: 900;
+            color: rgba(255, 255, 255, 0.2);
+            font-family: 'Montserrat', sans-serif;
+        }
+        /* Slide Content Area */
+        .slide-content {
+            flex: 1;
+            padding: 50px 70px;
+            background: #F5F7FA;
+            overflow-y: auto;
+            color: #2D3748;
+        }
+        .slide-content.white-bg {
+            background: white;
+        }
+        .slide-content.light-teal-bg {
+            background: linear-gradient(135deg, #E6F7F4 0%, #F0FAF8 100%);
+        }
+        .slide-content.light-blue-bg {
+            background: linear-gradient(135deg, #EBF0FF 0%, #F5F8FF 100%);
+        }
+        .slide-content.light-red-bg {
+            background: linear-gradient(135deg, #FFE8E5 0%, #FFF5F3 100%);
+        }
+        /* Content Sections */
+        .content-section {
+            margin-bottom: 45px;
+        }
+        .content-section h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 36px;
+            font-weight: 600;
+            color: var(--teal);
+            margin-bottom: 30px;
+            padding-left: 25px;
+            border-left: 6px solid var(--teal);
+            position: relative;
+        }
+        .content-section h2::before {
+            content: '';
+            position: absolute;
+            left: -6px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 6px;
+            height: 60%;
+            background: var(--teal);
+            filter: blur(4px);
+        }
+        .content-section h3 {
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--karbon);
+            margin-bottom: 18px;
+        }
+        .content-section p {
+            font-size: 17px;
+            line-height: 1.9;
+            color: #4A5568;
+            margin-bottom: 18px;
+        }
+        .subtitle {
+            font-size: 24px;
+            color: #718096;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+        /* Grid Layouts */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 35px;
+            margin-top: 35px;
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            margin-top: 35px;
+        }
+        /* Cards */
+        .card {
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            border: 2px solid #E2E8F0;
+            position: relative;
+            transition: all 0.4s ease;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--teal), #2a9180);
+            border-radius: 12px 12px 0 0;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--teal);
+            box-shadow: 0 10px 30px rgba(63, 177, 156, 0.2);
+        }
+        .card h3 {
+            color: var(--karbon);
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+        /* Lists */
+        .bullet-list {
+            list-style: none;
+            padding-left: 0;
+        }
+        .bullet-list li {
+            font-size: 17px;
+            line-height: 1.9;
+            color: #4A5568;
+            margin-bottom: 18px;
+            padding-left: 40px;
+            position: relative;
+        }
+        .bullet-list li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--teal);
+            font-size: 28px;
+            font-weight: bold;
+        }
+        /* Highlight Boxes */
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(63, 177, 156, 0.1) 0%, rgba(63, 177, 156, 0.05) 100%);
+            padding: 35px;
+            border-radius: 12px;
+            border: 2px solid rgba(63, 177, 156, 0.3);
+            margin-bottom: 35px;
+            position: relative;
+            overflow: hidden;
+        }
+        .highlight-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent 30%, rgba(63, 177, 156, 0.05) 50%, transparent 70%);
+            animation: shimmer 3s infinite;
+        }
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        .alert-box {
+            background: linear-gradient(135deg, rgba(233, 78, 47, 0.1) 0%, rgba(233, 78, 47, 0.05) 100%);
+            border-color: rgba(233, 78, 47, 0.4);
+        }
+        /* Score Indicators */
+        .score-indicator {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 50px;
+        }
+        .score-item {
+            flex: 1;
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            border: 3px solid #E2E8F0;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+        .score-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+        }
+        .score-item.red-border { border-color: var(--red); }
+        .score-item.yellow-border { border-color: #F2B705; }
+        .score-item.green-border { border-color: var(--teal); }
+        .score-number {
+            font-size: 72px;
+            font-weight: 800;
+            display: block;
+            margin-bottom: 15px;
+        }
+        .score-description {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #2D3748;
+        }
+        .score-detail {
+            font-size: 16px;
+            color: #718096;
+        }
+        /* Process Flow */
+        .process-flow {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 45px 0;
+            padding: 40px;
+            background: white;
+            border-radius: 20px;
+            border: 2px solid #E2E8F0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+        .process-step {
+            flex: 1;
+            text-align: center;
+            position: relative;
+        }
+        .process-step::after {
+            content: '→';
+            position: absolute;
+            right: -30px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 40px;
+            color: var(--teal);
+            font-weight: bold;
+        }
+        .process-step:last-child::after {
+            display: none;
+        }
+        .process-icon {
+            font-size: 52px;
+            margin-bottom: 15px;
+            display: block;
+        }
+        .process-label {
+            font-size: 18px;
+            font-weight: 600;
+            color: #2D3748;
+        }
+        /* Impact Grid */
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-top: 50px;
+        }
+        .impact-item {
+            background: white;
+            border-radius: 16px;
+            padding: 35px;
+            border-left: 5px solid var(--teal);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        .impact-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+        .impact-item h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: var(--teal);
+        }
+        .impact-item p {
+            font-size: 18px;
+            color: #4A5568;
+            line-height: 1.6;
+        }
+        /* Dashboard Preview */
+        .dashboard-preview {
+            background: white;
+            border-radius: 24px;
+            padding: 50px;
+            margin-top: 50px;
+            border: 2px solid #E2E8F0;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        }
+        .metric-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+        .metric-box {
+            border-radius: 16px;
+            padding: 35px 25px;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        .metric-box:hover {
+            transform: scale(1.05);
+        }
+        .metric-value {
+            font-size: 56px;
+            font-weight: 800;
+            display: block;
+            margin-bottom: 10px;
+            line-height: 1;
+            color: white;
+        }
+        .metric-label {
+            font-size: 16px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: white;
+        }
+        .dashboard-metric { background: linear-gradient(135deg, var(--teal), #2a9180); }
+        .dashboard-metric.red { background: linear-gradient(135deg, var(--red), #c93e25); }
+        .dashboard-metric.blue { background: linear-gradient(135deg, #3A4BA0, #2a3a80); }
+        .dashboard-metric.yellow { background: linear-gradient(135deg, #F2B705, #d49f04); }
+        /* Benefits Grid */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            margin-top: 35px;
+        }
+        .benefit-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            border: 2px solid #E2E8F0;
+            transition: all 0.4s ease;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        .benefit-card:hover {
+            transform: scale(1.05);
+            border-color: var(--teal);
+            box-shadow: 0 8px 30px rgba(63, 177, 156, 0.2);
+        }
+        .benefit-icon {
+            font-size: 52px;
+            margin-bottom: 18px;
+        }
+        .benefit-card h4 {
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--blue);
+            margin-bottom: 12px;
+        }
+        .benefit-card p {
+            font-size: 14px;
+            color: #718096;
+            margin: 0;
+        }
+        /* Navigation */
+        .nav-controls {
+            position: fixed;
+            bottom: 35px;
+            right: 35px;
+            display: flex;
+            gap: 18px;
+            z-index: 1000;
+        }
+        .nav-btn {
+            width: 55px;
+            height: 55px;
+            border-radius: 8px;
+            background: white;
+            color: var(--blue);
+            border: 2px solid var(--blue);
+            font-size: 22px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        .nav-btn:hover {
+            background: var(--blue);
+            color: white;
+            transform: scale(1.15);
+            box-shadow: 0 6px 25px rgba(58, 75, 160, 0.4);
+        }
+        .nav-btn:disabled {
+            background: #F7FAFC;
+            color: #CBD5E0;
+            cursor: not-allowed;
+            opacity: 0.5;
+            border-color: #E2E8F0;
+        }
+        .slide-counter {
+            position: fixed;
+            bottom: 35px;
+            left: 35px;
+            background: white;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            color: var(--blue);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border: 2px solid var(--blue);
+            z-index: 1000;
+        }
+        /* Footer */
+        .slide-footer {
+            padding: 18px 70px;
+            background: linear-gradient(135deg, var(--karbon) 0%, #1a1a1a 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-top: 2px solid var(--teal);
+        }
+        .footer-text {
+            font-size: 13px;
+            color: #A0AEC0;
+            font-style: italic;
+        }
+        /* ── Added for charts ── */
+        .chart-card {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            border: 2px solid #E2E8F0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            margin-bottom: 30px;
+        }
+        .chart-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--teal);
+            margin-bottom: 18px;
+            text-align: center;
+        }
+        .chart-container {
+            position: relative;
+            height: 340px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation">
+        <!-- Slide 0: Intro -->
+        <div class="slide slide-intro active">
+            <div class="intro-banner">
+                <h2>SIX DASH</h2>
+            </div>
+            <h1 class="intro-title">DIGITAL 6S<br>DASHBOARD</h1>
+            <p class="intro-subtitle">Replacing Paper Check Sheets with Real-Time Intelligence</p>
+           
+            <div class="intro-metrics">
+                <div class="intro-metric-box">
+                    <span class="intro-metric-value">100%</span>
+                    <span class="intro-metric-label">Paperless</span>
+                </div>
+                <div class="intro-metric-box">
+                    <span class="intro-metric-value">Real-Time</span>
+                    <span class="intro-metric-label">Data Capture</span>
+                </div>
+                <div class="intro-metric-box">
+                    <span class="intro-metric-value">24/7</span>
+                    <span class="intro-metric-label">Visibility</span>
+                </div>
+                <div class="intro-metric-box">
+                    <span class="intro-metric-value">360°</span>
+                    <span class="intro-metric-label">Accountability</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 1: The Problem -->
+        <div class="slide">
+            <div class="slide-header">
+                <h1>The Paper Problem</h1>
+                <span class="slide-number">01</span>
+            </div>
+            <div class="slide-content white-bg">
+                <p class="subtitle">Why Traditional 5S Check Sheets Are Holding Us Back</p>
+               
+                <div class="grid-2">
+                    <div class="card">
+                        <span style="font-size: 48px; margin-bottom: 20px; display: block;">📋</span>
+                        <h3>Current State Reality</h3>
+                        <ul class="bullet-list">
+                            <li>Monthly printed check sheets distributed to lines</li>
+                            <li>Daily manual tick marks (✔/✖) by operators</li>
+                            <li>Weekly supervisor signatures for compliance</li>
+                            <li>Physical filing in binders and cabinets</li>
+                            <li>Data retrieval takes hours or days</li>
+                            <li>No historical trend analysis possible</li>
+                        </ul>
+                    </div>
+                   
+                    <div class="card">
+                        <span style="font-size: 48px; margin-bottom: 20px; display: block;">⚠️</span>
+                        <h3 style="color: var(--red);">Critical Business Gaps</h3>
+                        <ul class="bullet-list">
+                            <li><strong>Zero performance scoring</strong> – just activity tracking</li>
+                            <li><strong>No trend visibility</strong> – can't identify patterns</li>
+                            <li><strong>No comparative analysis</strong> – lines operate in silos</li>
+                            <li><strong>Weak accountability</strong> – unclear ownership</li>
+                            <li><strong>Data unusable</strong> – locked in paper format</li>
+                            <li><strong>Audit compliance risk</strong> – missing records</li>
+                        </ul>
+                    </div>
+                </div>
+               
+                <div class="highlight-box alert-box" style="margin-top: 50px;">
+                    <h3 style="color: var(--red); margin-bottom: 15px; font-size: 26px;">The Core Issue</h3>
+                    <p style="font-size: 24px; color: #2D3748; font-weight: 500; margin: 0;">
+                        We're tracking <span style="color: var(--red); font-weight: 700;">activity compliance</span>, not <span style="color: var(--blue); font-weight: 700;">performance excellence</span>. Paper tells us <em>what was done</em>, not <em>how well it was done</em>.
+                    </p>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span class="footer-text">Manufacturing Excellence | Digital Operations</span>
+            </div>
+        </div>
+
+        <!-- Slide 2: The Solution -->
+        <div class="slide">
+            <div class="slide-header">
+                <h1>Digital 6S Scoring System</h1>
+                <span class="slide-number">02</span>
+            </div>
+            <div class="slide-content light-teal-bg">
+                <p class="subtitle">From Binary Checks to Quantified Performance</p>
+               
+                <div class="score-indicator">
+                    <div class="score-item red-border">
+                        <span class="score-number" style="color: var(--red);">0</span>
+                        <div class="score-description">Not Done</div>
+                        <div class="score-detail">Activity incomplete or skipped</div>
+                    </div>
+                   
+                    <div class="score-item yellow-border">
+                        <span class="score-number" style="color: #F2B705;">1</span>
+                        <div class="score-description">Partially Done</div>
+                        <div class="score-detail">Started but not to standard</div>
+                    </div>
+                   
+                    <div class="score-item green-border">
+                        <span class="score-number" style="color: var(--teal);">2</span>
+                        <div class="score-description">Fully Compliant</div>
+                        <div class="score-detail">Meets all requirements</div>
+                    </div>
+                </div>
+               
+                <div class="grid-3" style="margin-top: 60px;">
+                    <div class="card">
+                        <h3>Enhanced 6S Framework</h3>
+                        <ul class="bullet-list">
+                            <li><strong>Sort</strong> – Remove unnecessary items</li>
+                            <li><strong>Set in Order</strong> – Organize workspace</li>
+                            <li><strong>Shine</strong> – Clean and inspect</li>
+                            <li><strong>Standardize</strong> – Create consistency</li>
+                            <li><strong>Sustain</strong> – Maintain discipline</li>
+                            <li><strong>Safety</strong> – Zero harm culture</li>
+                        </ul>
+                    </div>
+                   
+                    <div class="card">
+                        <h3>Measurable Outcomes</h3>
+                        <ul class="bullet-list">
+                            <li>Daily performance score (%)</li>
+                            <li>Area/line-wise comparison</li>
+                            <li>Shift-by-shift accountability</li>
+                            <li>Trend identification (↑↓)</li>
+                            <li>Weak area detection</li>
+                            <li>Improvement velocity tracking</li>
+                        </ul>
+                    </div>
+                   
+                    <div class="card">
+                        <h3>Data Integrity</h3>
+                        <ul class="bullet-list">
+                            <li>Timestamp verification</li>
+                            <li>Auditor identification</li>
+                            <li>Photo evidence support</li>
+                            <li>GPS location tagging</li>
+                            <li>Edit history tracking</li>
+                            <li>Automated backups</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span class="footer-text">Compliance → Performance | Paper → Digital | Reactive → Proactive</span>
+            </div>
+        </div>
+
+        <!-- Slide 3: How It Works -->
+        <div class="slide">
+            <div class="slide-header">
+                <h1>System Architecture</h1>
+                <span class="slide-number">03</span>
+            </div>
+            <div class="slide-content">
+                <p class="subtitle">Seamless Digital Workflow from Shop Floor to Dashboard</p>
+               
+                <div class="content-section">
+                    <h2>5-Step Automated Process</h2>
+                    <div class="process-flow">
+                        <div class="process-step">
+                            <span class="process-icon">📱</span>
+                            <div class="process-label">Mobile/Tablet<br>Data Entry</div>
+                        </div>
+                        <div class="process-step">
+                            <span class="process-icon">☁️</span>
+                            <div class="process-label">Cloud Database<br>Storage</div>
+                        </div>
+                        <div class="process-step">
+                            <span class="process-icon">⚙️</span>
+                            <div class="process-label">Auto Score<br>Calculation</div>
+                        </div>
+                        <div class="process-step">
+                            <span class="process-icon">📊</span>
+                            <div class="process-label">Live Dashboard<br>Display</div>
+                        </div>
+                        <div class="process-step">
+                            <span class="process-icon">🔔</span>
+                            <div class="process-label">Alert & Action<br>Triggers</div>
+                        </div>
+                    </div>
+                </div>
+               
+                <div class="content-section" style="margin-top: 50px;">
+                    <h2>Key Capabilities</h2>
+                    <div class="impact-grid">
+                        <div class="impact-item">
+                            <h3>Real-Time Submission</h3>
+                            <p>Auditors complete digital forms on mobile devices. Data syncs instantly to cloud database. No manual data entry or paper handling required.</p>
+                        </div>
+                       
+                        <div class="impact-item">
+                            <h3>Automatic Calculation</h3>
+                            <p>Scoring engine applies formula: (Actual Score ÷ Max Score) × 100. Generates performance % for each area, shift, and line automatically.</p>
+                        </div>
+                       
+                        <div class="impact-item">
+                            <h3>Photo Evidence</h3>
+                            <p>Visual documentation of non-compliance. Photos linked to specific audit items. Creates accountability and speeds resolution.</p>
+                        </div>
+                       
+                        <div class="impact-item">
+                            <h3>Timestamp Tracking</h3>
+                            <p>Every entry logged with date, time, auditor, and location. Creates complete audit trail. Prevents data manipulation.</p>
+                        </div>
+                       
+                        <div class="impact-item">
+                            <h3>Smart Notifications</h3>
+                            <p>Automatic alerts when scores drop below threshold. Escalation to supervisors for repeat failures. Closed-loop corrective actions.</p>
+                        </div>
+                       
+                        <div class="impact-item">
+                            <h3>Zero Paperwork</h3>
+                            <p>Complete elimination of printed sheets, filing, and manual record management. Instant access to any historical data point.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span class="footer-text">Powered by Cloud Infrastructure | Mobile-First Design</span>
+            </div>
+        </div>
+
+        <!-- Slide 4: Dashboard Preview -->
+        <div class="slide">
+            <div class="slide-header">
+                <h1>Live Dashboard Output</h1>
+                <span class="slide-number">04</span>
+            </div>
+            <div class="slide-content light-blue-bg">
+                <p class="subtitle">Real-Time Performance Visibility Across All Lines</p>
+               
+                <div class="dashboard-preview">
+                    <div class="metric-grid">
+                        <div class="metric-box dashboard-metric">
+                            <span class="metric-value">87%</span>
+                            <span class="metric-label">Line A - Assembly</span>
+                        </div>
+                        <div class="metric-box dashboard-metric red">
+                            <span class="metric-value">76%</span>
+                            <span class="metric-label">Line B - Packaging</span>
+                        </div>
+                        <div class="metric-box dashboard-metric blue">
+                            <span class="metric-value">95%</span>
+                            <span class="metric-label">Safety Score</span>
+                        </div>
+                        <div class="metric-box dashboard-metric yellow">
+                            <span class="metric-value">78%</span>
+                            <span class="metric-label">Sustain Score</span>
+                        </div>
+                    </div>
+                   
+                    <div class="grid-2" style="margin-top: 50px;">
+                        <div class="card">
+                            <h3>Dashboard Capabilities</h3>
+                            <ul class="bullet-list">
+                                <li>Daily, weekly, monthly performance trends</li>
+                                <li>Line-by-line comparison and ranking</li>
+                                <li>Shift-wise accountability tracking</li>
+                                <li>Top 5 problem areas highlighted</li>
+                                <li>Improvement velocity indicators</li>
+                                <li>Historical benchmarking</li>
+                            </ul>
+                        </div>
+                       
+                        <div class="card">
+                            <h3>Actionable Insights</h3>
+                            <ul class="bullet-list">
+                                <li>Drill-down from plant → line → station</li>
+                                <li>Root cause identification tools</li>
+                                <li>Corrective action assignment</li>
+                                <li>Before/after photo comparison</li>
+                                <li>Best practice sharing across lines</li>
+                                <li>Predictive alert for declining trends</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span class="footer-text">Dashboard Access: Web Browser | Mobile App | TV Display</span>
+            </div>
+        </div>
+
+        <!-- Slide 5: Business Impact -->
+        <div class="slide">
+            <div class="slide-header">
+                <h1>Business Impact & ROI</h1>
+                <span class="slide-number">05</span>
+            </div>
+            <div class="slide-content light-red-bg">
+                <p class="subtitle">Measurable Value Creation Through Digital Transformation</p>
+               
+                <div class="grid-2">
+                    <div class="card">
+                        <h3>Operational Excellence</h3>
+                        <ul class="bullet-list">
+                            <li><strong>100% audit transparency</strong> – complete data visibility</li>
+                            <li><strong>Real-time issue detection</strong> – faster problem resolution</li>
+                            <li><strong>Clear accountability</strong> – ownership by area & shift</li>
+                            <li><strong>Improved safety compliance</strong> – reduced incident risk</li>
+                            <li><strong>Consistent standards</strong> – enforced across all lines</li>
+                            <li><strong>Knowledge retention</strong> – digital institutional memory</li>
+                        </ul>
+                    </div>
+                   
+                    <div class="card">
+                        <h3>Measurable ROI Drivers</h3>
+                        <ul class="bullet-list">
+                            <li><strong>Time savings:</strong> 2 hours/day eliminated (data entry, filing)</li>
+                            <li><strong>Faster resolution:</strong> 50% reduction in issue closure time</li>
+                            <li><strong>Quality improvement:</strong> 15-20% fewer defects/rework</li>
+                            <li><strong>Safety enhancement:</strong> 30% reduction in near-miss events</li>
+                            <li><strong>Productivity gain:</strong> 5-7% OEE improvement</li>
+                            <li><strong>Audit readiness:</strong> Zero compliance violations</li>
+                        </ul>
+                    </div>
+                </div>
+               
+                <div class="highlight-box" style="margin-top: 50px; background: white; border-color: var(--teal);">
+                    <h2 style="margin-bottom: 25px; font-size: 36px; font-family: 'Montserrat', sans-serif; color: var(--blue);">Strategic Transformation</h2>
+                    <p style="font-size: 24px; line-height: 1.7; margin-bottom: 20px; color: #2D3748;">
+                        From <strong>compliance tracking</strong> → <strong>performance management</strong><br>
+                        From <strong>reactive firefighting</strong> → <strong>proactive prevention</strong><br>
+                        From <strong>paper-based administration</strong> → <strong>data-driven decisions</strong>
+                    </p>
+                    <p style="font-size: 20px; margin-top: 30px; font-weight: 600; color: var(--teal);">
+                        Foundation for Industry 4.0 • Smart Manufacturing • Continuous Improvement Culture
+                    </p>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span class="footer-text">Next Steps: Pilot → Scale → Sustain</span>
+            </div>
+        </div>
+
+        <!-- ── Analytics & Visual Insights ── -->
+        <div class="slide">
+            <div class="slide-header">
+                <h1>Analytics & Visual Insights</h1>
+                <span class="slide-number">06</span>
+            </div>
+            <div class="slide-content">
+                <p class="subtitle" style="text-align:center;">Key Performance Trends and 6S Pillar Analysis</p>
+
+                <div class="grid-2">
+                    <!-- Chart 1: Performance Trend (kept as is) -->
+                    <div class="chart-card">
+                        <div class="chart-title">6S Performance Trend (Last 7 Days)</div>
+                        <div class="chart-container">
+                            <canvas id="trendChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Chart 2: Pillar Radar (kept as is) -->
+                    <div class="chart-card">
+                        <div class="chart-title">6S Pillar Maturity Radar</div>
+                        <div class="chart-container">
+                            <canvas id="radarChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid-2" style="margin-top: 40px;">
+                    <!-- Updated Chart 3: Performance by Production Line – all bars teal -->
+                    <div class="chart-card">
+                        <div class="chart-title">Performance by Production Line</div>
+                        <div class="chart-container">
+                            <canvas id="barChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- NEW Chart: Monthly Trend – simple line chart -->
+                    <div class="chart-card">
+                        <div class="chart-title">Monthly Trend</div>
+                        <div class="chart-container">
+                            <canvas id="monthlyTrendChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chart 5: Gap/Improvement Areas (kept as is) -->
+                <div class="chart-card" style="margin-top: 40px; max-width: 900px; margin-left: auto; margin-right: auto;">
+                    <div class="chart-title">Priority Improvement Areas (Gap to 100%)</div>
+                    <div class="chart-container" style="height: 380px;">
+                        <canvas id="gapChart"></canvas>
+                    </div>
+                </div>
+
+            </div>
+            <div class="slide-footer">
+                <span class="footer-text">Data-Driven Decision Making | Real-Time Visualization</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Controls -->
+    <div class="slide-counter">
+        <span id="currentSlide">1</span> / <span id="totalSlides">6</span>
+    </div>
+    <div class="nav-controls">
+        <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">◄</button>
+        <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">►</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        document.getElementById('totalSlides').textContent = totalSlides;
+
+        function showSlide(n) {
+            slides.forEach(slide => slide.classList.remove('active'));
+           
+            if (n >= totalSlides) {
+                currentSlide = totalSlides - 1;
+            } else if (n < 0) {
+                currentSlide = 0;
+            } else {
+                currentSlide = n;
+            }
+           
+            slides[currentSlide].classList.add('active');
+            document.getElementById('currentSlide').textContent = currentSlide + 1;
+           
+            document.getElementById('prevBtn').disabled = currentSlide === 0;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides - 1;
+        }
+
+        function changeSlide(direction) {
+            showSlide(currentSlide + direction);
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowLeft') {
+                changeSlide(-1);
+            } else if (e.key === 'ArrowRight') {
+                changeSlide(1);
+            }
+        });
+
+        showSlide(0);
+
+        // ── Chart.js configurations ──
+
+        // 1. Weekly Trend (unchanged)
+        new Chart(document.getElementById('trendChart'), {
+            type: 'line',
+            data: {
+                labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                datasets: [{
+                    label: 'Overall 6S Score',
+                    data: [72, 75, 79, 82, 85, 88, 91],
+                    borderColor: 'var(--teal)',
+                    backgroundColor: 'rgba(63, 177, 156, 0.18)',
+                    tension: 0.3,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: { y: { min: 60, max: 100 } }
+            }
+        });
+
+        // 2. Radar Chart (unchanged)
+        new Chart(document.getElementById('radarChart'), {
+            type: 'radar',
+            data: {
+                labels: ['Sort', 'Set in Order', 'Shine', 'Standardize', 'Sustain', 'Safety'],
+                datasets: [{
+                    label: 'Current Performance',
+                    data: [88, 82, 75, 90, 68, 94],
+                    backgroundColor: 'rgba(63, 177, 156, 0.2)',
+                    borderColor: 'var(--teal)',
+                    pointBackgroundColor: 'var(--teal)'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: { r: { min: 0, max: 100, ticks: { stepSize: 20 } } }
+            }
+        });
+
+        // 3. Bar Chart - All bars in teal
+        new Chart(document.getElementById('barChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Line A', 'Line B', 'Line C', 'Line D'],
+                datasets: [{
+                    label: '6S Score',
+                    data: [87, 76, 92, 81],
+                    backgroundColor: 'var(--teal)',   // ← changed to uniform teal
+                    borderColor: 'var(--teal)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: { 
+                        min: 0, 
+                        max: 100,
+                        beginAtZero: true
+                    }
+                },
+                plugins: {
+                    legend: { display: true }
+                }
+            }
+        });
+
+        // NEW: Monthly Trend - simple line chart
+        new Chart(document.getElementById('monthlyTrendChart'), {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr'],
+                datasets: [{
+                    label: '6S Score',
+                    data: [78, 82, 88, 93],
+                    borderColor: 'var(--teal)',
+                    backgroundColor: 'rgba(63, 177, 156, 0.2)',
+                    tension: 0.4,
+                    fill: true,
+                    pointBackgroundColor: 'var(--teal)',
+                    pointBorderColor: '#fff',
+                    pointBorderWidth: 2,
+                    pointRadius: 5
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: { 
+                        min: 70, 
+                        max: 100,
+                        ticks: { stepSize: 5 }
+                    }
+                },
+                plugins: {
+                    legend: { display: true }
+                }
+            }
+        });
+
+        // 5. Gap Chart (unchanged)
+        new Chart(document.getElementById('gapChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Sustain', 'Shine', 'Set in Order', 'Sort', 'Standardize', 'Safety'],
+                datasets: [{
+                    label: 'Gap to 100%',
+                    data: [32, 25, 18, 12, 10, 6],
+                    backgroundColor: 'rgba(233, 78, 47, 0.7)'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                indexAxis: 'y',
+                scales: { x: { max: 40 } }
+            }
+        });
+    </script>
+</body>
+</html>

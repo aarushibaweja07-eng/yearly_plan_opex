@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enterprise 6S Operational Excellence Platform</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+:root{
+ --primary:#2f6f7e;
+ --good:#28a745;
+ --warn:#ffc107;
+ --bad:#dc3545;
+ --bg:#f4f6f8;
+ --card:#ffffff;
+}
+
+body{
+ font-family:'Segoe UI',sans-serif;
+ background:var(--bg);
+ margin:0;
+ padding:24px;
+ color:#000;                 /* PURE BLACK TEXT */
+ font-size:18px;             /* GLOBAL FONT SIZE INCREASE */
+}
+
+header{
+ background:var(--primary);
+ color:#fff;
+ padding:28px;
+ border-radius:12px;
+ text-align:center;
+ margin-bottom:24px;
+}
+
+header h1{
+ font-size:34px;
+ margin:0;
+}
+
+.subtitle{
+ margin-top:10px;
+ font-size:20px;
+ color:#fff;
+ font-weight:500;
+}
+
+.card{
+ background:var(--card);
+ padding:22px;
+ border-radius:12px;
+ box-shadow:0 4px 12px rgba(0,0,0,0.12);
+ margin-bottom:22px;
+ color:#000;
+}
+
+.card h2{
+ font-size:26px;
+ margin-top:0;
+}
+
+.card p, .card li{
+ font-size:19px;
+}
+
+.summary{
+ display:flex;
+ flex-wrap:wrap;
+ gap:22px;
+ margin-bottom:24px;
+}
+
+.score-card{
+ flex:1;
+ min-width:240px;
+ text-align:center;
+ background:var(--card);
+ padding:24px;
+ border-radius:12px;
+ box-shadow:0 4px 12px rgba(0,0,0,0.12);
+ color:#000;
+}
+
+.score-card div:first-child{
+ font-size:20px;
+ font-weight:600;
+}
+
+.score-big{
+ font-size:56px;   /* BIG KPI NUMBER */
+ font-weight:bold;
+ margin:10px 0;
+}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(440px,1fr));
+ gap:22px;
+}
+
+.section-card{
+ background:var(--card);
+ border-radius:12px;
+ padding:14px;
+ box-shadow:0 4px 12px rgba(0,0,0,0.12);
+ color:#000;
+}
+
+.section-header{
+ background:var(--primary);
+ color:#fff;
+ padding:10px;
+ border-radius:8px;
+ font-weight:bold;
+ text-align:center;
+ margin-bottom:10px;
+ font-size:20px;
+}
+
+.item{
+ display:flex;
+ justify-content:space-between;
+ padding:8px 0;
+ border-bottom:1px solid #ccc;
+ font-size:18px;
+}
+
+.score-box{
+ width:44px;
+ text-align:center;
+ border-radius:8px;
+ color:white;
+ font-weight:bold;
+ font-size:20px;
+ padding:4px;
+}
+
+.score-2{background:var(--good);}
+.score-1{background:var(--warn); color:black;}
+.score-0{background:var(--bad);}
+
+h2{
+ font-size:28px;
+}
+
+h3{
+ font-size:22px;
+ margin-top:0;
+}
+
+footer{
+ text-align:center;
+ margin-top:28px;
+ font-size:18px;
+ color:#000;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Enterprise 6S Operational Excellence & Safety Intelligence Platform</h1>
+<div class="subtitle">
+Real-time Compliance Monitoring • Risk Mitigation • Continuous Improvement Enablement
+</div>
+</header>
+
+<!-- STRATEGIC OBJECTIVE -->
+<div class="card">
+<h2>Strategic Objective</h2>
+<p>
+Provide enterprise-wide visibility into workplace organization, safety compliance,
+and operational discipline. This platform converts periodic audits into real-time
+intelligence, enabling leadership to proactively mitigate risks, prioritize actions,
+and sustain world-class manufacturing standards.
+</p>
+</div>
+
+<!-- BUSINESS IMPACT -->
+<div class="card">
+<h2>Business Impact</h2>
+<ul>
+<li>Reduced safety incidents and operational hazards</li>
+<li>Improved productivity through workplace efficiency</li>
+<li>Standardized practices across shifts and lines</li>
+<li>Early detection of systemic compliance failures</li>
+<li>Data-driven decision making for leadership</li>
+</ul>
+</div>
+
+<!-- EXECUTIVE KPIs -->
+<div class="summary">
+
+<div class="score-card">
+<div>Overall Compliance Index</div>
+<div id="overallScore" class="score-big">--</div>
+<div id="overallStatus"></div>
+</div>
+
+<div class="score-card">
+<div>Operational Stability Score</div>
+<div class="score-big">81%</div>
+<div style="color:green">Improving</div>
+</div>
+
+<div class="score-card">
+<div>Best Performing Line</div>
+<div class="score-big" style="color:green">Line A</div>
+<div>87%</div>
+</div>
+
+<div class="score-card">
+<div>Risk Exposure Level</div>
+<div class="score-big" style="color:orange">Moderate</div>
+</div>
+
+</div>
+
+<!-- ANALYTICS -->
+<div class="grid">
+
+<div class="card">
+<h3>Operational Compliance Trajectory</h3>
+<p>Tracks progress toward sustained operational excellence.</p>
+<canvas id="trendChart"></canvas>
+</div>
+
+<div class="card">
+<h3>Pillar Maturity Assessment</h3>
+<p>Identifies strengths and weak foundational disciplines.</p>
+<canvas id="radarChart"></canvas>
+</div>
+
+<div class="card">
+<h3>Cross-Line Performance Benchmarking</h3>
+<p>Compares operational discipline across production lines.</p>
+<canvas id="lineChart"></canvas>
+</div>
+
+<div class="card">
+<h3>Risk Exposure Profile</h3>
+<p>Distribution of compliant vs high-risk conditions.</p>
+<canvas id="pieChart"></canvas>
+</div>
+
+<div class="card">
+<h3>Critical Deviation Analysis</h3>
+<p>Prioritizes issues with greatest improvement impact.</p>
+<canvas id="gapChart"></canvas>
+</div>
+
+<div class="card">
+<h3>Systemic Non-Conformity Detection</h3>
+<p>Highlights recurring operational failures.</p>
+<canvas id="repeatChart"></canvas>
+</div>
+
+</div>
+
+<!-- DETAILED AUDIT -->
+<h2>Item-Level Compliance Evaluation</h2>
+<div class="grid" id="sectionsContainer"></div>
+
+<!-- ALERTS -->
+<div class="card">
+<h2>Critical Alerts</h2>
+<ul>
+<li>⚠ Safety compliance below acceptable threshold in Line B</li>
+<li>⚠ Repeated PPE violations detected</li>
+<li>⚠ Shine pillar performance declining for 3 consecutive audits</li>
+</ul>
+</div>
+
+<!-- MATURITY MODEL -->
+<div class="card">
+<h2>Operational Maturity Scale</h2>
+<ul>
+<li>90–100% → World Class</li>
+<li>80–89% → Advanced</li>
+<li>70–79% → Managed</li>
+<li>60–69% → Reactive</li>
+<li>&lt;60% → Critical</li>
+</ul>
+</div>
+
+<!-- TRANSFORMATION -->
+<div class="card">
+<h2>Transformation Vision</h2>
+<p>
+Transition from periodic compliance audits to a predictive,
+data-driven operational excellence ecosystem that continuously
+safeguards safety, efficiency, and quality across the enterprise.
+</p>
+</div>
+
+<footer>
+Enterprise Digital 6S Governance Platform — From Compliance to Operational Excellence
+</footer>
+
+<script>
+// DATA
+const sixSData = [
+  {pillar:"Sort",       items:["Necessary Materials","OK-NG Bins","WI Display","No Clutter"]},
+  {pillar:"Set in Order",items:["Shadow Boards","Document Control","Material Locations"]},
+  {pillar:"Shine",      items:["Floor Clean","Equipment Clean","Lighting OK"]},
+  {pillar:"Standardize",items:["Labels","Uniform Docs","Visual Controls"]},
+  {pillar:"Sustain",    items:["Audits Maintained","Training","Improvements Tracked"]},
+  {pillar:"Safety",     items:["PPE Used","No Hazards","Emergency Access Clear"]}
+];
+
+// ─── Force pure black text in ALL Chart.js elements ───────────────────────────
+Chart.defaults.color = '#000000';                           // main default text color
+Chart.defaults.plugins.legend.labels.color = '#000000';     // legend
+Chart.defaults.plugins.title.color = '#000000';             // chart titles (if used)
+Chart.defaults.scale.ticks.color = '#000000';               // axis numbers/labels
+Chart.defaults.scale.grid.color = 'rgba(0,0,0,0.08)';       // very subtle grid lines
+// ────────────────────────────────────────────────────────────────────────────────
+
+function randomScore(){return Math.floor(Math.random()*3);}
+
+let total=0, count=0, pillarScores=[];
+const container = document.getElementById("sectionsContainer");
+
+sixSData.forEach(sec => {
+  let card = document.createElement("div");
+  card.className = "section-card";
+
+  let header = document.createElement("div");
+  header.className = "section-header";
+  header.textContent = sec.pillar;
+  card.appendChild(header);
+
+  let sum = 0;
+
+  sec.items.forEach(it => {
+    let score = randomScore();
+    sum += score; total += score; count++;
+
+    let row = document.createElement("div");
+    row.className = "item";
+    row.innerHTML = `${it} <div class="score-box score-${score}">${score}</div>`;
+    card.appendChild(row);
+  });
+
+  let pct = Math.round((sum / (sec.items.length * 2)) * 100);
+  pillarScores.push(pct);
+
+  let f = document.createElement("div");
+  f.style.textAlign = "center";
+  f.style.fontWeight = "bold";
+  f.style.fontSize = "20px";
+  f.textContent = pct + "%";
+  card.appendChild(f);
+
+  container.appendChild(card);
+});
+
+let overall = Math.round((total / (count * 2)) * 100);
+document.getElementById("overallScore").textContent = overall + "%";
+document.getElementById("overallStatus").textContent =
+  overall >= 85 ? "World Class" :
+  overall >= 70 ? "Managed" : "Critical";
+
+// CHARTS
+new Chart(document.getElementById('trendChart'), {
+  type: 'line',
+  data: {
+    labels: ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],
+    datasets: [{ data: [72,75,78,80,82,85,overall] }]
+  }
+});
+
+new Chart(document.getElementById('radarChart'), {
+  type: 'radar',
+  data: {
+    labels: ["Sort","Set","Shine","Standardize","Sustain","Safety"],
+    datasets: [{ data: pillarScores }]
+  }
+});
+
+new Chart(document.getElementById('lineChart'), {
+  type: 'bar',
+  data: {
+    labels: ["Line A","Line B","Line C"],
+    datasets: [{ data: [87,76,82] }]
+  }
+});
+
+new Chart(document.getElementById('pieChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ["Compliant","Partial","Non-Compliant"],
+    datasets: [{ data: [60,25,15] }]
+  }
+});
+
+new Chart(document.getElementById('gapChart'), {
+  type: 'bar',
+  data: {
+    labels: ["Safety","Shine","Sort","Standardize"],
+    datasets: [{ data: [20,15,12,10] }]
+  }
+});
+
+new Chart(document.getElementById('repeatChart'), {
+  type: 'bar',
+  data: {
+    labels: ["PPE Not Used","Clutter","Label Missing","Wire Hazard"],
+    datasets: [{ data: [8,6,5,4] }]
+  }
+});
+</script>
+
+</body>
+</html>
